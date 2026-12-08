@@ -797,6 +797,11 @@ class Passer(object):
 
         if wavecar_out or os.path.exists(os.path.join(self.calc_dir, "WAVECAR")):
             incar_adjustments["ISTART"] = 1
+        elif not parchg_out and not chgcar_out:
+            # no WAVECAR or CHGCAR to start from (e.g., a static with no parent relax)
+            # sets.py uses ICHARG = 0 for statics, which would build the initial density from random orbitals and ignore MAGMOM
+            # instead start from superposition of atomic charge densities which uses MAGMOMS
+            incar_adjustments["ICHARG"] = 2
 
         if prelobster_out:
             # since prelobster calcs are used to generate KPOINTS with tetrahedra information (ISMEAR = -5), we don't want to run any vasp steps
