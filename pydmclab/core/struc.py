@@ -432,9 +432,9 @@ class StrucTools(object):
 
         Args:
             scale_factor (float): fractional scaling of the structure volume
-                - e.g., 1.2 will increase each lattice vector by 20%
-                - e.g., 0.8 will make eaech lattice vector 80% of the initial length
-                - e.g., 1.0 will do nothing
+                - e.g., 1.2 increases the volume by 20% (each lattice vector by ~6.3%)
+                - e.g., 0.8 reduces the volume to 80% (each lattice vector to ~92.8%)
+                - e.g., 1.0 does nothing
 
             structure (Structure, optional): structure to scale. Defaults to None.
                 - if None will use self.structure fed to initialization
